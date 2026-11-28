@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CSS: с нуля до профи</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #dceeff;
+            color: #12263f;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide-input {
+            width: 56px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(23, 78, 133, 0.45);
+            color: #17324f;
+            font-size: 0.9rem;
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+            cursor: text;
+            -moz-appearance: textfield;
+        }
+
+        .slide-input:focus {
+            border-bottom: 1px solid #2196f3;
+            background: rgba(33, 150, 243, 0.10);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .slide-input::-webkit-outer-spin-button,
+        .slide-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            overflow: hidden;
+            padding: 3rem 4rem;
+            background: linear-gradient(135deg, #eaf6ff, #cfe8ff, #e3f2fd);
+            scrollbar-width: thin;
+            scrollbar-color: #7cb8e8 #dbeaf8;
+        }
+
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: #dbeaf8; }
+        .slide::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
+        .slide-content {
+            max-width: 1200px;
+            max-height: 100%;
+            overflow-y: auto;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 45px rgba(23, 78, 133, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .slide-content::-webkit-scrollbar { width: 8px; }
+        .slide-content::-webkit-scrollbar-track { background: #dbeaf8; border-radius: 10px; }
+        .slide-content::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #0d47a1, #42a5f5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #0d47a1;
+            border-left: 6px solid #2196f3;
+            padding-left: 20px;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        h3 { font-size: 1.6rem; color: #173a5e; margin: 1rem 0 0.8rem; }
+
+        .title-slide h1 { font-size: 4.2rem; text-align: center; margin-top: 2rem; }
+        .title-slide .sub { text-align: center; font-size: 1.5rem; color: #43617f; margin-top: 1rem; }
+
+        p, li { font-size: 1.2rem; line-height: 1.5; margin-bottom: 0.75rem; color: #17324f; }
+        ul, .code-block { margin: 1rem 0 1rem 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+
+        .code-block, pre {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border-left: 4px solid #2196f3;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 1rem 0;
+            color: #12314f;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.08);
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: rgba(33, 150, 243, 0.15);
+            color: #0b3f6b;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: #2196f3;
+            color: #fff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-card {
+            background: rgba(33, 150, 243, 0.08);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+            border: 1px solid rgba(33, 150, 243, 0.35);
+        }
+
+        .task-card h3 { color: #0d47a1; margin-top: 0; }
+
+        .answer-container {
+            margin-top: 1rem;
+            border-top: 1px dashed rgba(33, 150, 243, 0.45);
+            padding-top: 1rem;
+        }
+
+        .answer-content {
+            background: #eef7ff;
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            border-radius: 16px;
+            padding: 1rem;
+            display: none;
+        }
+
+        .answer-content.visible { display: block; }
+
+        .unlock-btn {
+            background: #2196f3;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .unlock-btn:hover { background: #1976d2; transform: scale(1.02); }
+
+        .answer-label {
+            font-size: 0.9rem;
+            color: #5b7894;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .grid-demo {
+            display: grid;
+            background: #dcecfb;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 24px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .grid-demo > div { background: #2196f3; color: #fff; padding: 1rem; border-radius: 16px; }
+        .two-col { grid-template-columns: 1fr 1fr; }
+        .three-col { grid-template-columns: repeat(3, 1fr); }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(33, 150, 243, 0.92);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 60px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
+        }
+
+        .nav-btn:hover { background: #1976d2; transform: scale(1.02); }
+
+        .slide-number {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            color: #17324f;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.15);
+        }
+
+        .global-unlock {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef5350;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
+            transition: 0.2s;
+        }
+
+        .global-unlock:hover { background: #e53935; transform: translateX(-50%) scale(1.03); }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.10);
+        }
+
+        .example-table th,
+        .example-table td {
+            border: 1px solid rgba(33, 150, 243, 0.25);
+            padding: 0.8rem;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .example-table th {
+            background: #2196f3;
+            color: #fff;
+        }
+
+        .output-block {
+            background: rgba(0, 200, 120, 0.10);
+            border-left: 4px solid #00b368;
+            border-radius: 16px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #05603f;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 700px) {
+            .slide-input { width: 40px; font-size: 0.8rem; }
+            .slide { padding: 1.5rem; }
+            .slide-content { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            pre, .code-block { font-size: 0.8rem; }
+            .global-unlock { font-size: 0.7rem; padding: 6px 12px; bottom: 85px; }
+            .two-col, .three-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <div class="slides" id="slidesContainer"></div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">◀ Назад</button>
+        <button class="nav-btn" id="nextBtn">Вперед ▶</button>
+    </div>
+    <button class="global-unlock" id="globalUnlockBtn">🔓 Показать все ответы (пароль)</button>
+    <div class="slide-number" id="slideCounter">
+        Слайд <input type="number" id="slideInput" class="slide-input" min="1" value="1" title="Введите номер слайда и нажмите Enter"> / <span id="totalSlidesSpan">1</span>
+    </div>
+</div>
+
+<script>
+    const slidesData = [
+        {
+            type: 'title',
+            title: '🎨 CSS',
+            subtitle: 'Селекторы, свойства',
+            badges: ['Практика', 'Задачи']
+        },
+        {
+            type: 'content',
+            title: '🎯 Что вы узнаете',
+            content: `
+                <p>В этой презентации мы разберём:</p>
+                <ul>
+                    <li>★ <strong>основы CSS</strong>: синтаксис, способы подключения, базовые селекторы;</li>
+                    <li>★ <strong>все виды селекторов</strong>: тег, класс, id, универсальный, атрибутные, комбинированные;</li>
+                    <li>★ <strong>комбинаторы</strong>: потомок, дочерний, соседний, общий соседний;</li>
+                    <li>★ <strong>псевдоклассы и псевдоэлементы</strong>;</li>
+                    <li>★ <strong>специфичность и каскад</strong>;</li>
+                    <li>★ <strong>основные свойства</strong>: цвет, шрифт, блочная модель, display, позиционирование, Flexbox;</li>
+                    <li>★ <strong>12 задач</strong>, в том числе 4 комплексные.</li>
+                </ul>
+            `
+        },
+
+        {
+            type: 'title',
+            title: '📚 Раздел 1. Основы CSS',
+            subtitle: 'Что такое CSS, как его подключить и синтаксис.',
+            badges: ['CSS', 'Синтаксис', 'Подключение']
+        },
+        {
+            type: 'content',
+            title: '🎨 Что такое CSS?',
+            content: `
+                <p><strong>CSS</strong> (Cascading Style Sheets, каскадные таблицы стилей) — это язык описания внешнего вида HTML-документа.</p>
+                <p>CSS определяет:</p>
+                <ul>
+                    <li>★ <strong>цвет</strong> текста и фона;</li>
+                    <li>★ <strong>размеры</strong> и <strong>шрифты</strong>;</li>
+                    <li>★ <strong>отступы</strong> и <strong>границы</strong>;</li>
+                    <li>★ <strong>расположение</strong> элементов на странице;</li>
+                    <li>★ <strong>анимации</strong> и <strong>переходы</strong>.</li>
+                </ul>
+                <p>📌 HTML отвечает за <strong>содержание</strong>, CSS — за <strong>оформление</strong>.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '📎 Способы подключения CSS',
+            content: `
+                <p>CSS можно подключить тремя способами:</p>
+                <h3>1. Встроенный (inline)</h3>
+                <div class="code-block">&lt;p style="color: red; font-size: 18px;"&gt;Текст&lt;/p&gt;</div>
+
+                <h3>2. Внутренний (internal)</h3>
+                <div class="code-block">&lt;head&gt;
+    &lt;style&gt;
+        p { color: red; }
+    &lt;/style&gt;
+&lt;/head&gt;</div>
+
+                <h3>3. Внешний (external)</h3>
+                <div class="code-block">&lt;link rel="stylesheet" href="style.css"&gt;</div>
+                <p>📌 <strong>Внешний способ</strong> — предпочтительный: один файл стилей для всего сайта.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '📝 Синтаксис CSS',
+            content: `
+                <p>Правило CSS состоит из <strong>селектора</strong> и <strong>блока объявлений</strong>:</p>
+                <div class="code-block">селектор {
+    свойство: значение;
+    свойство: значение;
+}</div>
+                <p>Пример:</p>
+                <div class="code-block">h1 {
+    color: #2196f3;
+    font-size: 32px;
+    text-align: center;
+}</div>
+                <ul>
+                    <li>★ <strong>селектор</strong> — указывает, к каким элементам применяются стили;</li>
+                    <li>★ <strong>свойство</strong> — что изменяем (цвет, размер...);</li>
+                    <li>★ <strong>значение</strong> — на что изменяем;</li>
+                    <li>★ объявления разделяются <code>;</code>, правило — <code>{ }</code>.</li>
+                </ul>
+            `
+        },
+        {
+            type: 'content',
+            title: '🎯 Базовые селекторы',
+            content: `
+                <p>Три главных селектора в CSS:</p>
+
+                <h3>1. Селектор по тегу</h3>
+                <div class="code-block">p { color: blue; }</div>
+                <p>Выбирает <strong>все</strong> элементы <code>&lt;p&gt;</code> на странице.</p>
+
+                <h3>2. Селектор по классу <code>.имя</code></h3>
+                <div class="code-block">.highlight { background: yellow; }</div>
+                <p>Выбирает все элементы с <code>class="highlight"</code>.</p>
+
+                <h3>3. Селектор по идентификатору <code>#имя</code></h3>
+                <div class="code-block">#header { height: 80px; }</div>
+                <p>Выбирает единственный элемент с <code>id="header"</code>.</p>
+                <p>📌 Класс можно применять многократно, <code>id</code> — только один раз.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '🌟 Универсальный селектор и группировка',
+            content: `
+                <h3>Универсальный селектор <code>*</code></h3>
+                <div class="code-block">* { margin: 0; padding: 0; }</div>
+                <p>Выбирает <strong>все</strong> элементы на странице.</p>
+
+                <h3>Группировка селекторов</h3>
+                <div class="code-block">h1, h2, h3 { color: #0d47a1; }</div>
+                <p>Выбирает все <code>h1</code>, <code>h2</code> и <code>h3</code>.</p>
+
+                <h3>Селектор с несколькими классами</h3>
+                <div class="code-block">.btn.active { background: green; }</div>
+                <p>Выбирает элементы, у которых <strong>одновременно</strong> есть классы <code>btn</code> и <code>active</code>.</p>
+
+                <h3>Селектор по тегу + класс</h3>
+                <div class="code-block">p.intro { font-size: 20px; }</div>
+                <p>Выбирает только <code>&lt;p class="intro"&gt;</code>.</p>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 1: Основы CSS',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;h1 id="title"&gt;Заголовок&lt;/h1&gt;
+&lt;p class="intro"&gt;Первый абзац&lt;/p&gt;
+&lt;p class="intro highlight"&gt;Второй абзац&lt;/p&gt;
+&lt;p&gt;Третий абзац&lt;/p&gt;
+&lt;a href="#" class="btn"&gt;Кнопка&lt;/a&gt;</div>
+                <p>Напишите CSS-стили (внутренний <code>&lt;style&gt;</code>):</p>
+                <ul>
+                    <li>★ Заголовок <code>#title</code> должен быть синим (<code>#0d47a1</code>) и иметь размер шрифта 36px.</li>
+                    <li>★ Все абзацы <code>p</code> должны иметь отступ <code>margin-bottom: 10px</code>.</li>
+                    <li>★ Элементы с классом <code>.intro</code> должны иметь курсивный шрифт.</li>
+                    <li>★ Элемент с одновременно классами <code>.intro</code> и <code>.highlight</code> должен иметь фон <code>yellow</code>.</li>
+                    <li>★ Элемент с классом <code>.btn</code> должен быть красным, без подчёркивания, с отступом <code>padding: 8px 16px</code>.</li>
+                    <li>★ Универсальный селектор <code>*</code> должен обнулять <code>margin</code> и <code>padding</code>.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Основы CSS&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #title {
+            color: #0d47a1;
+            font-size: 36px;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            font-style: italic;
+        }
+
+        .intro.highlight {
+            background-color: yellow;
+        }
+
+        .btn {
+            color: red;
+            text-decoration: none;
+            padding: 8px 16px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 id="title"&gt;Заголовок&lt;/h1&gt;
+    &lt;p class="intro"&gt;Первый абзац&lt;/p&gt;
+    &lt;p class="intro highlight"&gt;Второй абзац&lt;/p&gt;
+    &lt;p&gt;Третий абзац&lt;/p&gt;
+    &lt;a href="#" class="btn"&gt;Кнопка&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'title',
+            title: '🔍 Раздел 2. Все виды селекторов',
+            subtitle: 'Простые, атрибутные, комбинированные, псевдоклассы и псевдоэлементы.',
+            badges: ['Селекторы', 'Атрибуты', 'Псевдоклассы']
+        },
+        {
+            type: 'content',
+            title: '🧩 Простые селекторы',
+            content: `
+                <p>К простым селекторам относятся:</p>
+                <table class="example-table">
+                    <tr><th>Селектор</th><th>Что выбирает</th><th>Пример HTML</th></tr>
+                    <tr><td><code>*</code></td><td>Все элементы</td><td>любой</td></tr>
+                    <tr><td><code>p</code></td><td>Все &lt;p&gt;</td><td><code>&lt;p&gt;Текст&lt;/p&gt;</code></td></tr>
+                    <tr><td><code>.btn</code></td><td>class="btn"</td><td><code>&lt;a class="btn"&gt;</code></td></tr>
+                    <tr><td><code>#header</code></td><td>id="header"</td><td><code>&lt;div id="header"&gt;</code></td></tr>
+                </table>
+                <h3>Комбинированные</h3>
+                <div class="code-block">p.btn { ... }           /* все &lt;p class="btn"&gt; */
+.btn.active { ... }     /* элементы с обоими классами */
+div#header { ... }     /* &lt;div id="header"&gt; */</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '🏷️ Атрибутные селекторы',
+            content: `
+                <p>Позволяют выбирать элементы по наличию или значению атрибута:</p>
+                <div class="code-block">[disabled]                /* все элементы с атрибутом disabled */
+[type="text"]             /* все с type="text" */
+[href^="https"]           /* href, начинающийся с "https" */
+[href$=".pdf"]            /* href, заканчивающийся на ".pdf" */
+[href*="example"]         /* href, содержащий "example" */
+[class~="btn"]            /* класс содержит слово "btn" */
+[lang|="ru"]              /* lang = "ru" или начинается с "ru-" */</div>
+                <p>Пример использования:</p>
+                <div class="code-block">a[href^="https"] { color: green; }
+input[type="submit"] { background: #2196f3; }
+a[href$=".pdf"]::after { content: " 📄"; }</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔧 Комбинированные селекторы',
+            content: `
+                <p>Позволяют выбирать по нескольким признакам сразу:</p>
+                <div class="code-block">/* Селектор тега + класса */
+p.intro { font-size: 18px; }
+
+/* Селектор тега + id */
+div#header { height: 80px; }
+
+/* Два класса */
+.btn.active { background: green; }
+
+/* Три класса */
+.btn.active.primary { border: 2px solid gold; }
+
+/* Класс + атрибут */
+a.btn[href^="https"] { font-weight: bold; }</div>
+                <p>📌 Чем больше условий — тем точнее селектор.</p>
+                <div class="output-block">&lt;p class="intro"&gt; → соответствует p.intro
+&lt;div id="header"&gt; → соответствует div#header
+&lt;a class="btn active"&gt; → соответствует .btn.active</div>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 2: Селекторы',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;nav&gt;
+    &lt;a href="https://google.com" class="link ext"&gt;Google&lt;/a&gt;
+    &lt;a href="/about" class="link"&gt;О нас&lt;/a&gt;
+    &lt;a href="/files/doc.pdf" class="link"&gt;PDF&lt;/a&gt;
+    &lt;a href="mailto:info@site.com" class="link email"&gt;Почта&lt;/a&gt;
+&lt;/nav&gt;
+&lt;form&gt;
+    &lt;input type="text" name="name" placeholder="Имя"&gt;
+    &lt;input type="email" name="email" placeholder="Email"&gt;
+    &lt;input type="submit" value="Отправить"&gt;
+    &lt;input type="text" disabled&gt;
+&lt;/form&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ Все ссылки с классом <code>.link</code> — синие, без подчёркивания.</li>
+                    <li>★ Внешние ссылки (<code>href</code> начинается с <code>https</code>) — зелёные и жирные.</li>
+                    <li>★ Ссылки на PDF (заканчиваются на <code>.pdf</code>) — <code>color: red</code>.</li>
+                    <li>★ Элемент с классами <code>.link.email</code> — жёлтый фон.</li>
+                    <li>★ Все <code>input[type="text"]</code> — граница 1px solid gray.</li>
+                    <li>★ Отключённые <code>input[disabled]</code> — серый фон и <code>cursor: not-allowed</code>.</li>
+                    <li>★ Кнопка отправки <code>input[type="submit"]</code> — фон #2196f3, белый текст, без границ.</li>
+                    <li>★ Все элементы с атрибутом <code>placeholder</code> — <code>font-style: italic</code>.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Селекторы&lt;/title&gt;
+    &lt;style&gt;
+        .link {
+            color: blue;
+            text-decoration: none;
+        }
+
+        a[href^="https"] {
+            color: green;
+            font-weight: bold;
+        }
+
+        a[href$=".pdf"] {
+            color: red;
+        }
+
+        .link.email {
+            background-color: yellow;
+        }
+
+        input[type="text"] {
+            border: 1px solid gray;
+        }
+
+        input[disabled] {
+            background-color: #eee;
+            cursor: not-allowed;
+        }
+
+        input[type="submit"] {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+        }
+
+        [placeholder] {
+            font-style: italic;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href="https://google.com" class="link ext"&gt;Google&lt;/a&gt;
+        &lt;a href="/about" class="link"&gt;О нас&lt;/a&gt;
+        &lt;a href="/files/doc.pdf" class="link"&gt;PDF&lt;/a&gt;
+        &lt;a href="mailto:info@site.com" class="link email"&gt;Почта&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;form&gt;
+        &lt;input type="text" name="name" placeholder="Имя"&gt;
+        &lt;input type="email" name="email" placeholder="Email"&gt;
+        &lt;input type="submit" value="Отправить"&gt;
+        &lt;input type="text" disabled&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'content',
+            title: '🔗 Комбинаторы: потомок и дочерний',
+            content: `
+                <h3>Потомок (пробел) — все потомки на любой глубине</h3>
+                <div class="code-block">div p { color: red; }</div>
+                <p>Выбирает <strong>все</strong> <code>&lt;p&gt;</code> внутри <code>&lt;div&gt;</code> (на любой глубине).</p>
+
+                <h3>Дочерний (символ &gt;) — только прямые потомки</h3>
+                <div class="code-block">div &gt; p { color: blue; }</div>
+                <p>Выбирает только те <code>&lt;p&gt;</code>, что являются <strong>прямыми</strong> детьми <code>&lt;div&gt;</code>.</p>
+
+                <h3>Разница на примере</h3>
+                <div class="code-block">&lt;div&gt;
+    &lt;p&gt;Прямой потомок&lt;/p&gt;          → div p И div &gt; p
+    &lt;section&gt;
+        &lt;p&gt;Вложенный потомок&lt;/p&gt;   → только div p
+    &lt;/section&gt;
+&lt;/div&gt;</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '👥 Соседние комбинаторы',
+            content: `
+                <h3>Соседний (символ <code>+</code>)</h3>
+                <div class="code-block">h2 + p { color: red; }</div>
+                <p>Выбирает <strong>первый</strong> <code>&lt;p&gt;</code>, идущий сразу после <code>&lt;h2&gt;</code> (на том же уровне).</p>
+
+                <h3>Общий соседний (символ <code>~</code>)</h3>
+                <div class="code-block">h2 ~ p { color: blue; }</div>
+                <p>Выбирает <strong>все</strong> <code>&lt;p&gt;</code>, идущие после <code>&lt;h2&gt;</code> (на том же уровне).</p>
+
+                <h3>Пример</h3>
+                <div class="code-block">&lt;h2&gt;Заголовок&lt;/h2&gt;
+&lt;p&gt;Первый — совпадёт с h2 + p и h2 ~ p&lt;/p&gt;
+&lt;p&gt;Второй — совпадёт только с h2 ~ p&lt;/p&gt;
+&lt;div&gt;
+    &lt;p&gt;Не совпадёт ни с чем&lt;/p&gt;
+&lt;/div&gt;</div>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 3: Комбинаторы',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;article&gt;
+    &lt;h2&gt;Статья&lt;/h2&gt;
+    &lt;p&gt;Вступление&lt;/p&gt;
+    &lt;p&gt;Основная часть&lt;/p&gt;
+    &lt;section&gt;
+        &lt;p&gt;Вложенный абзац&lt;/p&gt;
+        &lt;div&gt;
+            &lt;p&gt;Глубоко вложенный&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;p&gt;Заключение&lt;/p&gt;
+&lt;/article&gt;
+&lt;aside&gt;
+    &lt;p&gt;В боковой панели&lt;/p&gt;
+&lt;/aside&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ Все <code>&lt;p&gt;</code> внутри <code>&lt;article&gt;</code> — <code>line-height: 1.6</code>.</li>
+                    <li>★ Только прямые дети <code>&lt;p&gt;</code> от <code>&lt;article&gt;</code> — <code>color: #333</code>.</li>
+                    <li>★ Первый <code>&lt;p&gt;</code> сразу после <code>&lt;h2&gt;</code> — <code>font-weight: bold</code>.</li>
+                    <li>★ Все <code>&lt;p&gt;</code> после <code>&lt;h2&gt;</code> (общий соседний) — <code>font-size: 16px</code>.</li>
+                    <li>★ Все <code>&lt;p&gt;</code> внутри <code>&lt;aside&gt;</code> — <code>font-style: italic</code>.</li>
+                    <li>★ Все <code>&lt;p&gt;</code> внутри <code>&lt;section&gt;</code> внутри <code>&lt;article&gt;</code> — <code>color: gray</code>.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Комбинаторы&lt;/title&gt;
+    &lt;style&gt;
+        article p {
+            line-height: 1.6;
+        }
+
+        article &gt; p {
+            color: #333;
+        }
+
+        h2 + p {
+            font-weight: bold;
+        }
+
+        h2 ~ p {
+            font-size: 16px;
+        }
+
+        aside p {
+            font-style: italic;
+        }
+
+        article section p {
+            color: gray;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;article&gt;
+        &lt;h2&gt;Статья&lt;/h2&gt;
+        &lt;p&gt;Вступление&lt;/p&gt;
+        &lt;p&gt;Основная часть&lt;/p&gt;
+        &lt;section&gt;
+            &lt;p&gt;Вложенный абзац&lt;/p&gt;
+            &lt;div&gt;
+                &lt;p&gt;Глубоко вложенный&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;p&gt;Заключение&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;
+        &lt;p&gt;В боковой панели&lt;/p&gt;
+    &lt;/aside&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'content',
+            title: '📐 Структурные псевдоклассы',
+            content: `
+                <p>Позволяют выбирать элементы по их положению среди соседей:</p>
+                <div class="code-block">li:first-child { ... }         /* первый ребёнок */
+li:last-child { ... }          /* последний ребёнок */
+li:nth-child(2) { ... }        /* второй ребёнок */
+li:nth-child(odd) { ... }      /* нечётные (1, 3, 5...) */
+li:nth-child(even) { ... }     /* чётные (2, 4, 6...) */
+li:nth-child(3n) { ... }       /* каждый третий */
+li:nth-child(3n+1) { ... }     /* 1-й, 4-й, 7-й... */
+li:nth-last-child(1) { ... }   /* последний */
+li:only-child { ... }          /* единственный */
+li:not(.active) { ... }        /* все, кроме .active */
+:root { ... }                  /* корень (html) */</div>
+                <p>📌 Работают по позиции элемента среди «братьев и сестёр» в родителе.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '🎭 Псевдоклассы состояний',
+            content: `
+                <p>Реагируют на действия пользователя и состояние элементов:</p>
+                <div class="code-block">a:hover { ... }                /* наведение курсора */
+a:active { ... }               /* момент клика */
+a:focus { ... }                /* элемент в фокусе */
+a:visited { ... }              /* посещённая ссылка */
+a:link { ... }                 /* непосещённая ссылка */
+input:checked { ... }          /* отмеченный чекбокс/радио */
+input:disabled { ... }         /* отключённый */
+input:required { ... }         /* обязательное поле */
+input:valid { ... }            /* валидное значение */
+input:invalid { ... }          /* невалидное значение */
+:target { ... }                /* элемент с #hash в URL */</div>
+                <p>📌 <code>:hover</code>, <code>:focus</code>, <code>:active</code> — самые используемые.</p>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 4: Псевдоклассы',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Главная&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;О нас&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Услуги&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Контакты&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Имя&lt;/th&gt;&lt;th&gt;Возраст&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Анна&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Иван&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Мария&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Пётр&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;form&gt;
+    &lt;input type="text" required placeholder="Имя"&gt;
+    &lt;input type="email" required placeholder="Email"&gt;
+    &lt;input type="checkbox" checked&gt; Я согласен
+    &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ Ссылки <code>.menu a</code>: обычные — серые, при наведении — синие, при клике — красные.</li>
+                    <li>★ Первый элемент <code>.menu li</code> — <code>font-weight: bold</code>.</li>
+                    <li>★ Последний элемент <code>.menu li</code> — <code>border-bottom: none</code>.</li>
+                    <li>★ Чётные строки таблицы <code>tr</code> — фон <code>#f5f5f5</code>.</li>
+                    <li>★ Нечётные строки — фон <code>#fff</code>.</li>
+                    <li>★ Отмеченный чекбокс — <code>outline: 2px solid green</code>.</li>
+                    <li>★ Валидные поля ввода — зелёная рамка.</li>
+                    <li>★ Невалидные поля ввода — красная рамка.</li>
+                    <li>★ Обязательные поля — <code>background: #fffacd</code>.</li>
+                    <li>★ Кнопка при наведении — <code>background: #0d47a1</code>, <code>cursor: pointer</code>.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Псевдоклассы&lt;/title&gt;
+    &lt;style&gt;
+        .menu a {
+            color: gray;
+            text-decoration: none;
+        }
+
+        .menu a:hover {
+            color: blue;
+        }
+
+        .menu a:active {
+            color: red;
+        }
+
+        .menu li:first-child {
+            font-weight: bold;
+        }
+
+        .menu li:last-child {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #fff;
+        }
+
+        input[type="checkbox"]:checked {
+            outline: 2px solid green;
+        }
+
+        input:valid {
+            border: 2px solid green;
+        }
+
+        input:invalid {
+            border: 2px solid red;
+        }
+
+        input:required {
+            background-color: #fffacd;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+            cursor: pointer;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;ul class="menu"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Главная&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;О нас&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Услуги&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Контакты&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Имя&lt;/th&gt;&lt;th&gt;Возраст&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Анна&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Иван&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Мария&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Пётр&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;form&gt;
+        &lt;input type="text" required placeholder="Имя"&gt;
+        &lt;input type="email" required placeholder="Email"&gt;
+        &lt;input type="checkbox" checked&gt; Я согласен
+        &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'content',
+            title: '✨ Псевдоэлементы',
+            content: `
+                <p>Псевдоэлементы создают «виртуальные» элементы или стилизуют части:</p>
+                <div class="code-block">::before { content: "★ "; }     /* вставка перед содержимым */
+::after { content: " →"; }      /* вставка после содержимого */
+::first-letter { font-size: 2em; }  /* первая буква */
+::first-line { font-weight: bold; } /* первая строка */
+::selection { background: yellow; } /* выделенный текст */
+::placeholder { color: gray; }      /* placeholder в input */
+::marker { color: red; }            /* маркер списка */</div>
+                <p>Обязательное свойство — <code>content</code> для <code>::before</code> и <code>::after</code>.</p>
+
+                <h3>Пример: ссылка с иконкой</h3>
+                <div class="code-block">a.ext::after {
+    content: " ↗";
+    color: green;
+}</div>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 5: Псевдоэлементы',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;h1 class="title"&gt;Добро пожаловать&lt;/h1&gt;
+&lt;p class="lead"&gt;Это вступительный абзац, который содержит важную информацию.&lt;/p&gt;
+&lt;ul class="features"&gt;
+    &lt;li&gt;Быстро&lt;/li&gt;
+    &lt;li&gt;Удобно&lt;/li&gt;
+    &lt;li&gt;Надёжно&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href="https://example.com" class="external"&gt;Внешний ресурс&lt;/a&gt;
+&lt;blockquote&gt;Цитата известного человека.&lt;/blockquote&gt;
+&lt;input type="text" placeholder="Введите имя"&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ Перед <code>.title</code> добавить символ <code>"🎉 "</code>.</li>
+                    <li>★ После <code>.external</code> добавить символ <code>" ↗"</code> зелёного цвета.</li>
+                    <li>★ Первая буква <code>.lead</code> — размер 2em, красная.</li>
+                    <li>★ Первая строка <code>.lead</code> — <code>font-weight: bold</code>.</li>
+                    <li>★ Маркеры <code>.features li</code> — заменить на <code>"✓ "</code> зелёного цвета (используйте <code>list-style: none</code> и <code>::before</code>).</li>
+                    <li>★ Перед <code>blockquote</code> добавить <code>"«"</code>, после — <code>"»"</code>, оба крупного размера.</li>
+                    <li>★ Placeholder в поле — курсивный, серый.</li>
+                    <li>★ Выделенный пользователем текст (<code>::selection</code>) — фон <code>yellow</code>, цвет <code>black</code>.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Псевдоэлементы&lt;/title&gt;
+    &lt;style&gt;
+        .title::before {
+            content: "🎉 ";
+        }
+
+        .external::after {
+            content: " ↗";
+            color: green;
+        }
+
+        .lead::first-letter {
+            font-size: 2em;
+            color: red;
+        }
+
+        .lead::first-line {
+            font-weight: bold;
+        }
+
+        .features li {
+            list-style: none;
+        }
+
+        .features li::before {
+            content: "✓ ";
+            color: green;
+        }
+
+        blockquote::before {
+            content: "«";
+            font-size: 2em;
+        }
+
+        blockquote::after {
+            content: "»";
+            font-size: 2em;
+        }
+
+        input::placeholder {
+            font-style: italic;
+            color: gray;
+        }
+
+        ::selection {
+            background: yellow;
+            color: black;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 class="title"&gt;Добро пожаловать&lt;/h1&gt;
+    &lt;p class="lead"&gt;Это вступительный абзац, который содержит важную информацию.&lt;/p&gt;
+    &lt;ul class="features"&gt;
+        &lt;li&gt;Быстро&lt;/li&gt;
+        &lt;li&gt;Удобно&lt;/li&gt;
+        &lt;li&gt;Надёжно&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;a href="https://example.com" class="external"&gt;Внешний ресурс&lt;/a&gt;
+    &lt;blockquote&gt;Цитата известного человека.&lt;/blockquote&gt;
+    &lt;input type="text" placeholder="Введите имя"&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'content',
+            title: '⚖️ Специфичность и каскад',
+            content: `
+                <p>Если несколько правил применяются к одному элементу — побеждает <strong>более специфичный</strong>.</p>
+                <h3>Веса селекторов</h3>
+                <table class="example-table">
+                    <tr><th>Селектор</th><th>Вес</th></tr>
+                    <tr><td><code>inline style</code></td><td>1000</td></tr>
+                    <tr><td><code>#id</code></td><td>100</td></tr>
+                    <tr><td><code>.class</code>, <code>[attr]</code>, <code>:hover</code></td><td>10</td></tr>
+                    <tr><td><code>tag</code>, <code>::before</code></td><td>1</td></tr>
+                    <tr><td><code>*</code></td><td>0</td></tr>
+                </table>
+                <h3>Пример</h3>
+                <div class="code-block">p { color: black; }              /* 1 */
+.intro { color: blue; }          /* 10 */
+#main p { color: red; }          /* 101 */
+p.intro { color: green; }        /* 11 */</div>
+                <p>📌 При равной специфичности побеждает <strong>последнее</strong> правило.</p>
+                <p>📌 <code>!important</code> переопределяет всё (но использовать не рекомендуется).</p>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 6: Специфичность',
+            task: `
+                <p>Дан HTML и CSS:</p>
+                <div class="code-block">&lt;div id="wrapper" class="container"&gt;
+    &lt;p class="text highlight"&gt;Первый&lt;/p&gt;
+    &lt;p class="text"&gt;Второй&lt;/p&gt;
+    &lt;p&gt;Третий&lt;/p&gt;
+&lt;/div&gt;</div>
+                <div class="code-block">p { color: black; }
+.text { color: blue; }
+.text.highlight { color: orange; }
+#wrapper p { color: red; }
+#wrapper .text { color: purple; }
+div p { color: green; }
+p.text { color: pink; }</div>
+                <p>Ответьте:</p>
+                <ul>
+                    <li>★ Какого цвета будет <strong>«Первый»</strong> и почему?</li>
+                    <li>★ Какого цвета будет <strong>«Второй»</strong> и почему?</li>
+                    <li>★ Какого цвета будет <strong>«Третий»</strong> и почему?</li>
+                    <li>★ Что изменится, если добавить в конец <code>p { color: yellow !important; }</code>?</li>
+                </ul>
+                <p>💡 Рассчитайте вес каждого селектора.</p>
+            `,
+            answer: `Вес селекторов:
+p { }                → 1
+.text { }            → 10
+.text.highlight { }  → 20
+#wrapper p { }       → 101
+#wrapper .text { }   → 110
+div p { }            → 2
+p.text { }           → 11
+
+1) «Первый» (class="text highlight"):
+   Совпадают все правила. Наибольший вес — #wrapper .text (110).
+   Итог: фиолетовый (purple).
+
+2) «Второй» (class="text"):
+   Не совпадает .text.highlight. Побеждает #wrapper .text (110).
+   Итог: фиолетовый (purple).
+
+3) «Третий» (без классов):
+   Совпадает #wrapper p (101), div p (2), p (1).
+   Побеждает #wrapper p.
+   Итог: красный (red).
+
+Если добавить p { color: yellow !important; }, то !important
+переопределит всё: все три абзаца станут жёлтыми.`
+        },
+
+        {
+            type: 'title',
+            title: '🛠️ Раздел 3. Основные свойства и практика',
+            subtitle: 'Цвет, шрифт, блочная модель, display, позиционирование, Flexbox.',
+            badges: ['Свойства', 'Блочная модель', 'Flexbox']
+        },
+        {
+            type: 'content',
+            title: '🎨 Цвета и фон',
+            content: `
+                <h3>Способы задания цвета</h3>
+                <div class="code-block">color: red;                  /* имя */
+color: #ff0000;              /* hex */
+color: #f00;                 /* краткий hex */
+color: rgb(255, 0, 0);       /* rgb */
+color: rgba(255, 0, 0, 0.5); /* с прозрачностью */
+color: hsl(0, 100%, 50%);    /* hsl */</div>
+
+                <h3>Фон</h3>
+                <div class="code-block">background-color: #f0f0f0;
+background-image: url("bg.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;</div>
+
+                <h3>Градиенты</h3>
+                <div class="code-block">background: linear-gradient(135deg, #2196f3, #0d47a1);
+background: radial-gradient(circle, #fff, #000);</div>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔤 Шрифты и текст',
+            content: `
+                <div class="code-block">font-family: 'Segoe UI', Arial, sans-serif;
+font-size: 16px;             /* также: 1.2em, 120%, 1rem */
+font-weight: bold;           /* 100-900, normal, bold */
+font-style: italic;
+line-height: 1.5;
+letter-spacing: 1px;
+text-align: center;          /* left, right, justify */
+text-decoration: underline;  /* none, line-through */
+text-transform: uppercase;   /* lowercase, capitalize */
+text-indent: 20px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;     /* троеточие */</div>
+
+                <p>📌 Единицы измерения:</p>
+                <ul>
+                    <li>★ <code>px</code> — пиксели (фиксировано);</li>
+                    <li>★ <code>em</code> — относительно размера шрифта родителя;</li>
+                    <li>★ <code>rem</code> — относительно размера шрифта корня (<code>&lt;html&gt;</code>);</li>
+                    <li>★ <code>%</code> — процент от родителя;</li>
+                    <li>★ <code>vw</code>, <code>vh</code> — процент от ширины/высоты окна.</li>
+                </ul>
+            `
+        },
+        {
+            type: 'content',
+            title: '📦 Блочная модель (box model)',
+            content: `
+                <p>Каждый элемент — это прямоугольник с четырьмя уровнями:</p>
+                <div class="code-block">┌──────────────────────────┐
+│         margin           │
+│  ┌────────────────────┐  │
+│  │      border        │  │
+│  │  ┌──────────────┐  │  │
+│  │  │   padding    │  │  │
+│  │  │  ┌────────┐  │  │  │
+│  │  │  │ content│  │  │  │
+│  │  │  └────────┘  │  │  │
+│  │  └──────────────┘  │  │
+│  └────────────────────┘  │
+└──────────────────────────┘</div>
+
+                <div class="code-block">margin: 10px;                /* снаружи */
+padding: 20px;               /* внутри */
+border: 2px solid #333;
+
+/* Сокращения: */
+margin: 10px 20px 10px 20px; /* top right bottom left */
+padding: 10px 20px;          /* вертикаль | горизонталь */</div>
+
+                <h3>box-sizing</h3>
+                <div class="code-block">box-sizing: content-box;    /* по умолчанию */
+box-sizing: border-box;     /* ширина включает padding и border */</div>
+                <p>📌 <code>border-box</code> — почти всегда предпочтительнее.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '🖥️ Свойство display',
+            content: `
+                <p>Определяет, как элемент отображается в потоке:</p>
+                <div class="code-block">display: block;         /* блочный: занимает всю ширину */
+display: inline;        /* строчный: по содержимому */
+display: inline-block;  /* строчно-блочный */
+display: none;          /* скрыть элемент */
+display: flex;          /* Flexbox-контейнер */
+display: grid;          /* Grid-контейнер */</div>
+
+                <h3>Разница</h3>
+                <table class="example-table">
+                    <tr><th>display</th><th>Ширина</th><th>margin</th><th>Пример</th></tr>
+                    <tr><td>block</td><td>вся строка</td><td>работает</td><td>&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;</td></tr>
+                    <tr><td>inline</td><td>по контенту</td><td>по горизонтали</td><td>&lt;span&gt;, &lt;a&gt;</td></tr>
+                    <tr><td>inline-block</td><td>по контенту</td><td>со всех сторон</td><td>кнопки</td></tr>
+                </table>
+                <p>📌 <code>visibility: hidden</code> — скрывает, но оставляет место; <code>display: none</code> — убирает полностью.</p>
+            `
+        },
+        {
+            type: 'content',
+            title: '📍 Позиционирование',
+            content: `
+                <div class="code-block">position: static;      /* по умолчанию, без сдвигов */
+position: relative;    /* сдвиг относительно своего места */
+position: absolute;    /* относительно ближайшего positioned-родителя */
+position: fixed;       /* относительно окна браузера */
+position: sticky;      /* прилипает при скролле */
+
+/* Координаты: */
+top: 0;
+right: 0;
+bottom: 0;
+left: 0;
+z-index: 10;           /* порядок слоёв */</div>
+
+                <h3>Ключевые моменты</h3>
+                <ul>
+                    <li>★ <code>absolute</code> ищет ближайший родитель с <code>relative</code>/<code>absolute</code>/<code>fixed</code>/<code>sticky</code>;</li>
+                    <li>★ <code>fixed</code> — «прилипает» к окну даже при скролле (шапки, кнопки);</li>
+                    <li>★ <code>sticky</code> — обычный элемент, но прилипает в определённой точке;</li>
+                    <li>★ <code>z-index</code> работает только для не-<code>static</code> элементов.</li>
+                </ul>
+            `
+        },
+        {
+            type: 'content',
+            title: '🔀 Flexbox: основы',
+            content: `
+                <p>Flexbox — мощная система раскладки в один ряд/столбец:</p>
+                <div class="code-block">.container {
+    display: flex;
+    flex-direction: row;          /* row | column | row-reverse | column-reverse */
+    justify-content: center;      /* по главной оси */
+    align-items: center;          /* по поперечной оси */
+    flex-wrap: wrap;              /* перенос на новую строку */
+    gap: 16px;                    /* отступ между элементами */
+}
+
+/* Свойства детей: */
+.item {
+    flex: 1;                      /* растягиваться */
+    flex-grow: 0;
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: flex-end;         /* индивидуальное выравнивание */
+    order: 2;                     /* порядок */
+}</div>
+
+                <h3>justify-content</h3>
+                <div class="code-block">flex-start | flex-end | center | space-between | space-around | space-evenly</div>
+
+                <h3>align-items</h3>
+                <div class="code-block">flex-start | flex-end | center | stretch | baseline</div>
+            `
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 7: Блочная модель и display',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;div class="card"&gt;
+    &lt;h2&gt;Заголовок карточки&lt;/h2&gt;
+    &lt;p&gt;Описание карточки, которое может быть длинным.&lt;/p&gt;
+    &lt;span class="tag"&gt;Метка&lt;/span&gt;
+    &lt;span class="tag"&gt;Новинка&lt;/span&gt;
+    &lt;button class="btn"&gt;Купить&lt;/button&gt;
+&lt;/div&gt;
+&lt;ul class="inline-list"&gt;
+    &lt;li&gt;Один&lt;/li&gt;
+    &lt;li&gt;Два&lt;/li&gt;
+    &lt;li&gt;Три&lt;/li&gt;
+&lt;/ul&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ <code>.card</code> — ширина 300px, padding 20px, border 1px solid #ddd, border-radius 12px, box-sizing: border-box.</li>
+                    <li>★ <code>.card h2</code> — margin-bottom: 10px, margin-top: 0.</li>
+                    <li>★ <code>.tag</code> — <code>display: inline-block</code>, padding 4px 8px, фон #eef, border-radius 4px, font-size 12px, margin-right 5px.</li>
+                    <li>★ <code>.btn</code> — <code>display: block</code>, margin-top 15px, width 100%, padding 10px, background #2196f3, color white, border none, border-radius 6px, cursor pointer.</li>
+                    <li>★ <code>.inline-list li</code> — <code>display: inline-block</code>, margin-right 15px.</li>
+                    <li>★ Для всего документа: <code>box-sizing: border-box</code>, обнулить margin/padding.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Блочная модель&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .card {
+            width: 300px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #eef;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .btn {
+            display: block;
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .inline-list li {
+            display: inline-block;
+            margin-right: 15px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="card"&gt;
+        &lt;h2&gt;Заголовок карточки&lt;/h2&gt;
+        &lt;p&gt;Описание карточки, которое может быть длинным.&lt;/p&gt;
+        &lt;span class="tag"&gt;Метка&lt;/span&gt;
+        &lt;span class="tag"&gt;Новинка&lt;/span&gt;
+        &lt;button class="btn"&gt;Купить&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul class="inline-list"&gt;
+        &lt;li&gt;Один&lt;/li&gt;
+        &lt;li&gt;Два&lt;/li&gt;
+        &lt;li&gt;Три&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 8: Flexbox',
+            task: `
+                <p>Дан HTML:</p>
+                <div class="code-block">&lt;header class="topbar"&gt;
+    &lt;div class="logo"&gt;Logo&lt;/div&gt;
+    &lt;nav class="menu"&gt;
+        &lt;a href="#"&gt;Главная&lt;/a&gt;
+        &lt;a href="#"&gt;Услуги&lt;/a&gt;
+        &lt;a href="#"&gt;Контакты&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;button class="login"&gt;Войти&lt;/button&gt;
+&lt;/header&gt;
+&lt;section class="features"&gt;
+    &lt;div class="feature"&gt;1&lt;/div&gt;
+    &lt;div class="feature"&gt;2&lt;/div&gt;
+    &lt;div class="feature"&gt;3&lt;/div&gt;
+    &lt;div class="feature"&gt;4&lt;/div&gt;
+&lt;/section&gt;</div>
+                <p>Напишите CSS:</p>
+                <ul>
+                    <li>★ <code>.topbar</code> — display: flex, выровнять по вертикали по центру, логотип слева, кнопка справа (используйте <code>justify-content: space-between</code>).</li>
+                    <li>★ <code>.menu</code> — display: flex, gap: 20px.</li>
+                    <li>★ <code>.menu a</code> — без подчёркивания, цвет #333.</li>
+                    <li>★ <code>.features</code> — display: flex, gap: 20px, flex-wrap: wrap, все элементы одинаковой ширины (<code>flex: 1 1 200px</code>).</li>
+                    <li>★ <code>.feature</code> — padding 30px, фон #eef, border-radius 12px, text-align: center.</li>
+                    <li>★ Первый <code>.feature</code> — фон #2196f3, белый цвет текста.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Flexbox&lt;/title&gt;
+    &lt;style&gt;
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: #f5f5f5;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            flex: 1 1 200px;
+            padding: 30px;
+            background: #eef;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature:first-child {
+            background: #2196f3;
+            color: white;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class="topbar"&gt;
+        &lt;div class="logo"&gt;Logo&lt;/div&gt;
+        &lt;nav class="menu"&gt;
+            &lt;a href="#"&gt;Главная&lt;/a&gt;
+            &lt;a href="#"&gt;Услуги&lt;/a&gt;
+            &lt;a href="#"&gt;Контакты&lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;button class="login"&gt;Войти&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section class="features"&gt;
+        &lt;div class="feature"&gt;1&lt;/div&gt;
+        &lt;div class="feature"&gt;2&lt;/div&gt;
+        &lt;div class="feature"&gt;3&lt;/div&gt;
+        &lt;div class="feature"&gt;4&lt;/div&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'title',
+            title: '🔥 Раздел 4. Комплексные задачи',
+            subtitle: 'Задачи на всё пройденное: селекторы, псевдоклассы, свойства, Flexbox, Grid.',
+            badges: ['Практика', 'Комплекс', 'Сложно']
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 9: Навигация с выпадающим меню',
+            task: `
+                <p>Создайте страницу с горизонтальной навигацией.</p>
+                <p><strong>HTML:</strong></p>
+                <div class="code-block">&lt;nav class="main-nav"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Главная&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Услуги&lt;/a&gt;
+            &lt;ul class="submenu"&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Разработка&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Дизайн&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Маркетинг&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Контакты&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</div>
+                <p><strong>Задачи:</strong></p>
+                <ul>
+                    <li>★ <code>.main-nav</code> — фон #0d47a1, padding 10px 20px.</li>
+                    <li>★ <code>.main-nav > ul</code> — display: flex, gap: 20px, список без маркеров, margin/padding 0.</li>
+                    <li>★ <code>.main-nav > ul > li</code> — position: relative.</li>
+                    <li>★ <code>.main-nav a</code> — белый цвет, без подчёркивания, padding: 8px 12px, display: block.</li>
+                    <li>★ <code>.main-nav a:hover</code> — фон rgba(255,255,255,0.2), border-radius 4px.</li>
+                    <li>★ <code>.submenu</code> — по умолчанию <code>display: none</code>, position: absolute, top: 100%, left: 0, background: white, min-width: 160px, box-shadow, border-radius 4px.</li>
+                    <li>★ <code>.main-nav > ul > li:hover > .submenu</code> — <code>display: block</code>.</li>
+                    <li>★ <code>.submenu a</code> — чёрный цвет, padding 8px 12px.</li>
+                    <li>★ <code>.submenu a:hover</code> — фон #f0f0f0.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Навигация&lt;/title&gt;
+    &lt;style&gt;
+        .main-nav {
+            background: #0d47a1;
+            padding: 10px 20px;
+        }
+
+        .main-nav &gt; ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav &gt; ul &gt; li {
+            position: relative;
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 160px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav &gt; ul &gt; li:hover &gt; .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            color: black;
+            padding: 8px 12px;
+        }
+
+        .submenu a:hover {
+            background: #f0f0f0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav class="main-nav"&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Главная&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Услуги&lt;/a&gt;
+                &lt;ul class="submenu"&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Разработка&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Дизайн&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#"&gt;Маркетинг&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Контакты&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 10: Карточки товаров',
+            task: `
+                <p><strong>HTML:</strong></p>
+                <div class="code-block">&lt;section class="products"&gt;
+    &lt;article class="product"&gt;
+        &lt;img src="https://via.placeholder.com/200" alt="Товар 1"&gt;
+        &lt;h3&gt;Товар 1&lt;/h3&gt;
+        &lt;p class="price"&gt;1 000 руб.&lt;/p&gt;
+        &lt;button class="buy"&gt;Купить&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article class="product"&gt;
+        &lt;img src="https://via.placeholder.com/200" alt="Товар 2"&gt;
+        &lt;h3&gt;Товар 2&lt;/h3&gt;
+        &lt;p class="price"&gt;2 000 руб.&lt;/p&gt;
+        &lt;button class="buy"&gt;Купить&lt;/button&gt;
+    &lt;/article&gt;
+    &lt;article class="product new"&gt;
+        &lt;img src="https://via.placeholder.com/200" alt="Товар 3"&gt;
+        &lt;h3&gt;Товар 3&lt;/h3&gt;
+        &lt;p class="price"&gt;3 000 руб.&lt;/p&gt;
+        &lt;button class="buy"&gt;Купить&lt;/button&gt;
+    &lt;/article&gt;
+&lt;/section&gt;</div>
+                <p><strong>Задачи:</strong></p>
+                <ul>
+                    <li>★ <code>.products</code> — display: grid, grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)), gap: 20px, padding: 20px.</li>
+                    <li>★ <code>.product</code> — border: 1px solid #ddd, border-radius: 12px, padding: 16px, position: relative, display: flex, flex-direction: column.</li>
+                    <li>★ <code>.product img</code> — width: 100%, height: auto, border-radius: 8px.</li>
+                    <li>★ <code>.product h3</code> — font-size: 18px, margin: 10px 0.</li>
+                    <li>★ <code>.price</code> — color: #d32f2f, font-weight: bold, font-size: 20px, margin-top: auto.</li>
+                    <li>★ <code>.buy</code> — margin-top: 10px, padding: 10px, background: #2196f3, color: white, border: none, border-radius: 6px, cursor: pointer.</li>
+                    <li>★ <code>.buy:hover</code> — background: #0d47a1.</li>
+                    <li>★ Для <code>.product.new</code> через псевдоэлемент <code>::before</code> сверху справа добавить бейдж «NEW»: position: absolute, top: 8px, right: 8px, background: #4caf50, color: white, padding: 4px 8px, border-radius: 4px, font-size: 12px.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Карточки товаров&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: auto;
+        }
+
+        .buy {
+            margin-top: 10px;
+            padding: 10px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .buy:hover {
+            background: #0d47a1;
+        }
+
+        .product.new::before {
+            content: "NEW";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #4caf50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;section class="products"&gt;
+        &lt;article class="product"&gt;
+            &lt;img src="https://via.placeholder.com/200" alt="Товар 1"&gt;
+            &lt;h3&gt;Товар 1&lt;/h3&gt;
+            &lt;p class="price"&gt;1 000 руб.&lt;/p&gt;
+            &lt;button class="buy"&gt;Купить&lt;/button&gt;
+        &lt;/article&gt;
+        &lt;article class="product"&gt;
+            &lt;img src="https://via.placeholder.com/200" alt="Товар 2"&gt;
+            &lt;h3&gt;Товар 2&lt;/h3&gt;
+            &lt;p class="price"&gt;2 000 руб.&lt;/p&gt;
+            &lt;button class="buy"&gt;Купить&lt;/button&gt;
+        &lt;/article&gt;
+        &lt;article class="product new"&gt;
+            &lt;img src="https://via.placeholder.com/200" alt="Товар 3"&gt;
+            &lt;h3&gt;Товар 3&lt;/h3&gt;
+            &lt;p class="price"&gt;3 000 руб.&lt;/p&gt;
+            &lt;button class="buy"&gt;Купить&lt;/button&gt;
+        &lt;/article&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 11: Форма регистрации',
+            task: `
+                <p><strong>HTML:</strong></p>
+                <div class="code-block">&lt;form class="register"&gt;
+    &lt;h2&gt;Регистрация&lt;/h2&gt;
+    &lt;div class="field"&gt;
+        &lt;label&gt;Имя&lt;/label&gt;
+        &lt;input type="text" name="name" required&gt;
+    &lt;/div&gt;
+    &lt;div class="field"&gt;
+        &lt;label&gt;Email&lt;/label&gt;
+        &lt;input type="email" name="email" required&gt;
+    &lt;/div&gt;
+    &lt;div class="field"&gt;
+        &lt;label&gt;Пароль&lt;/label&gt;
+        &lt;input type="password" name="pass" required minlength="6"&gt;
+    &lt;/div&gt;
+    &lt;div class="field"&gt;
+        &lt;input type="checkbox" id="agree" required&gt;
+        &lt;label for="agree"&gt;Согласен с правилами&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;button type="submit"&gt;Зарегистрироваться&lt;/button&gt;
+&lt;/form&gt;</div>
+                <p><strong>Задачи:</strong></p>
+                <ul>
+                    <li>★ <code>.register</code> — max-width 400px, margin auto, padding 24px, background #f9f9f9, border-radius 12px, box-shadow.</li>
+                    <li>★ <code>.register h2</code> — text-align center, color #0d47a1, margin-bottom 20px.</li>
+                    <li>★ <code>.field</code> — margin-bottom 16px.</li>
+                    <li>★ <code>.field label</code> — display block, margin-bottom 6px, font-weight bold, font-size 14px.</li>
+                    <li>★ Поля <code>input[type="text"]</code>, <code>[type="email"]</code>, <code>[type="password"]</code> — width 100%, padding 10px, border 1px solid #ccc, border-radius 6px, box-sizing border-box, font-size 14px.</li>
+                    <li>★ <code>input:focus</code> — outline none, border-color #2196f3, box-shadow 0 0 0 3px rgba(33,150,243,0.2).</li>
+                    <li>★ <code>input:invalid:not(:placeholder-shown)</code> — border-color red.</li>
+                    <li>★ <code>input:valid:not(:placeholder-shown)</code> — border-color green.</li>
+                    <li>★ <code>.field input[type="checkbox"]</code> — margin-right 8px.</li>
+                    <li>★ Кнопка — width 100%, padding 12px, background #2196f3, color white, border none, border-radius 6px, font-weight bold, cursor pointer, font-size 16px.</li>
+                    <li>★ Кнопка при hover — background #0d47a1.</li>
+                    <li>★ Кнопка при active — transform scale(0.98).</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Форма регистрации&lt;/title&gt;
+    &lt;style&gt;
+        .register {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .register h2 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2196f3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: red;
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: green;
+        }
+
+        .field input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button[type="submit"]:hover {
+            background: #0d47a1;
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form class="register"&gt;
+        &lt;h2&gt;Регистрация&lt;/h2&gt;
+        &lt;div class="field"&gt;
+            &lt;label&gt;Имя&lt;/label&gt;
+            &lt;input type="text" name="name" placeholder="Ваше имя" required&gt;
+        &lt;/div&gt;
+        &lt;div class="field"&gt;
+            &lt;label&gt;Email&lt;/label&gt;
+            &lt;input type="email" name="email" placeholder="you@mail.com" required&gt;
+        &lt;/div&gt;
+        &lt;div class="field"&gt;
+            &lt;label&gt;Пароль&lt;/label&gt;
+            &lt;input type="password" name="pass" placeholder="Минимум 6 символов" required minlength="6"&gt;
+        &lt;/div&gt;
+        &lt;div class="field"&gt;
+            &lt;input type="checkbox" id="agree" required&gt;
+            &lt;label for="agree"&gt;Согласен с правилами&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;button type="submit"&gt;Зарегистрироваться&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+        {
+            type: 'task',
+            title: '📝 Задание 12: Лендинг-страница',
+            task: `
+                <p><strong>HTML:</strong></p>
+                <div class="code-block">&lt;header class="hero"&gt;
+    &lt;h1&gt;Добро пожаловать&lt;/h1&gt;
+    &lt;p class="lead"&gt;Мы делаем крутые сайты&lt;/p&gt;
+    &lt;a href="#features" class="cta"&gt;Узнать больше&lt;/a&gt;
+&lt;/header&gt;
+&lt;section id="features" class="features"&gt;
+    &lt;h2&gt;Наши преимущества&lt;/h2&gt;
+    &lt;div class="grid"&gt;
+        &lt;div class="feature"&gt;&lt;h3&gt;Быстро&lt;/h3&gt;&lt;p&gt;Скорость работы&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="feature"&gt;&lt;h3&gt;Удобно&lt;/h3&gt;&lt;p&gt;Простой интерфейс&lt;/p&gt;&lt;/div&gt;
+        &lt;div class="feature"&gt;&lt;h3&gt;Надёжно&lt;/h3&gt;&lt;p&gt;Стабильность&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+&lt;footer class="site-footer"&gt;
+    &lt;p&gt;© 2024 Компания&lt;/p&gt;
+&lt;/footer&gt;</div>
+                <p><strong>Задачи:</strong></p>
+                <ul>
+                    <li>★ Обнулить <code>margin</code>, <code>padding</code>, установить <code>box-sizing: border-box</code>, шрифт <code>Arial, sans-serif</code>.</li>
+                    <li>★ <code>.hero</code> — min-height: 100vh, display: flex, flex-direction: column, justify-content: center, align-items: center, text-align: center, background: linear-gradient(135deg, #2196f3, #0d47a1), color: white, padding: 20px.</li>
+                    <li>★ <code>.hero h1</code> — font-size: 48px, margin-bottom: 20px.</li>
+                    <li>★ <code>.hero .lead</code> — font-size: 20px, margin-bottom: 30px.</li>
+                    <li>★ <code>.cta</code> — padding: 14px 32px, background: white, color: #0d47a1, text-decoration: none, border-radius: 40px, font-weight: bold, transition: 0.3s.</li>
+                    <li>★ <code>.cta:hover</code> — transform: translateY(-3px), box-shadow: 0 10px 25px rgba(0,0,0,0.2).</li>
+                    <li>★ <code>.features</code> — padding: 60px 20px, max-width: 1200px, margin: 0 auto.</li>
+                    <li>★ <code>.features h2</code> — text-align: center, font-size: 36px, color: #0d47a1, margin-bottom: 40px.</li>
+                    <li>★ <code>.grid</code> — display: grid, grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)), gap: 30px.</li>
+                    <li>★ <code>.feature</code> — padding: 24px, background: #f5f9ff, border-radius: 12px, border: 1px solid rgba(33,150,243,0.2), position: relative, transition: 0.3s.</li>
+                    <li>★ <code>.feature::before</code> — content: "", position: absolute, top: 0, left: 0, right: 0, height: 4px, background: #2196f3, border-radius: 12px 12px 0 0.</li>
+                    <li>★ <code>.feature:hover</code> — transform: translateY(-5px), box-shadow: 0 8px 24px rgba(33,150,243,0.2).</li>
+                    <li>★ <code>.site-footer</code> — background: #0d47a1, color: white, text-align: center, padding: 20px, font-size: 14px.</li>
+                    <li>★ <code>.site-footer p</code> — margin: 0.</li>
+                </ul>
+            `,
+            answer: `&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Лендинг&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #2196f3, #0d47a1);
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero .lead {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta {
+            padding: 14px 32px;
+            background: white;
+            color: #0d47a1;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            color: #0d47a1;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature {
+            padding: 24px;
+            background: #f5f9ff;
+            border-radius: 12px;
+            border: 1px solid rgba(33, 150, 243, 0.2);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .feature::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #2196f3;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+        }
+
+        .site-footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class="hero"&gt;
+        &lt;h1&gt;Добро пожаловать&lt;/h1&gt;
+        &lt;p class="lead"&gt;Мы делаем крутые сайты&lt;/p&gt;
+        &lt;a href="#features" class="cta"&gt;Узнать больше&lt;/a&gt;
+    &lt;/header&gt;
+    &lt;section id="features" class="features"&gt;
+        &lt;h2&gt;Наши преимущества&lt;/h2&gt;
+        &lt;div class="grid"&gt;
+            &lt;div class="feature"&gt;&lt;h3&gt;Быстро&lt;/h3&gt;&lt;p&gt;Скорость работы&lt;/p&gt;&lt;/div&gt;
+            &lt;div class="feature"&gt;&lt;h3&gt;Удобно&lt;/h3&gt;&lt;p&gt;Простой интерфейс&lt;/p&gt;&lt;/div&gt;
+            &lt;div class="feature"&gt;&lt;h3&gt;Надёжно&lt;/h3&gt;&lt;p&gt;Стабильность&lt;/p&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;footer class="site-footer"&gt;
+        &lt;p&gt;© 2024 Компания&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;`
+        },
+
+        {
+            type: 'content',
+            title: '📌 Итоги',
+            content: `
+                <p>Мы разобрали:</p>
+                <ul>
+                    <li>★ <strong>основы CSS</strong>: синтаксис, три способа подключения, базовые селекторы;</li>
+                    <li>★ <strong>все виды селекторов</strong>: тег, класс, id, универсальный, атрибутные, комбинированные;</li>
+                    <li>★ <strong>комбинаторы</strong>: потомок (<code>пробел</code>), дочерний (<code>&gt;</code>), соседний (<code>+</code>), общий соседний (<code>~</code>);</li>
+                    <li>★ <strong>псевдоклассы</strong>: структурные (<code>:nth-child</code>, <code>:first-child</code>) и состояний (<code>:hover</code>, <code>:focus</code>, <code>:checked</code>, <code>:valid</code>);</li>
+                    <li>★ <strong>псевдоэлементы</strong>: <code>::before</code>, <code>::after</code>, <code>::first-letter</code>, <code>::placeholder</code>, <code>::selection</code>;</li>
+                    <li>★ <strong>специфичность</strong>: inline > id > class > tag, каскад и <code>!important</code>;</li>
+                    <li>★ <strong>свойства</strong>: цвет, фон, шрифты, блочная модель, <code>display</code>, позиционирование, Flexbox, Grid;</li>
+                    <li>★ <strong>12 задач</strong>, включая 4 комплексные.</li>
+                </ul>
+                <p>📌 Теперь вы умеете стилизовать HTML-страницы как настоящий разработчик!</p>
+            `
+        },
+        {
+            type: 'title',
+            title: '🎓 Спасибо за внимание!',
+            subtitle: 'Практикуйтесь каждый день — и CSS станет вашим вторым языком.',
+            badges: ['CSS', 'Селекторы', 'Практика', 'Задачи']
+        }
+    ];
+
+    const slidesContainer = document.getElementById('slidesContainer');
+
+    function renderSlides() {
+        slidesData.forEach((slide, index) => {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'slide';
+            if (slide.type === 'title') {
+                slideDiv.classList.add('title-slide');
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h1>${slide.title}</h1>
+                        <div class="sub">${slide.subtitle || ''}</div>
+                        <div style="margin-top: 3rem; text-align: center;">
+                            ${(slide.badges || []).map(b => `<span class="badge">${b}</span>`).join('')}
+                        </div>
+                        <p style="margin-top: 3rem; text-align: center;">← → или кнопки для навигации</p>
+                    </div>
+                `;
+            } else if (slide.type === 'content') {
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h2>${slide.title}</h2>
+                        ${slide.content || ''}
+                    </div>
+                `;
+            } else if (slide.type === 'task') {
+                const answerId = `answer${index}`;
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h2>${slide.title}</h2>
+                        <div class="task-card">
+                            <h3>${slide.title}</h3>
+                            <div>${slide.task}</div>
+                            <div class="answer-container">
+                                <div class="answer-label">
+                                    <span>🔐 Ответ (решение):</span>
+                                    <button class="unlock-btn" data-answer-id="${answerId}">Показать ответ</button>
+                                </div>
+                                <div id="${answerId}" class="answer-content">
+                                    <pre>${slide.answer || 'Ответ не указан.'}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            slidesContainer.appendChild(slideDiv);
+        });
+    }
+
+    function normalizeCodeBlocks(root) {
+        root.querySelectorAll('.code-block, pre, .info-tree').forEach(el => {
+            const lines = el.textContent.split('\n');
+            while (lines.length && lines[0].trim() === '') lines.shift();
+            while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+            if (lines.length) {
+                lines[0] = lines[0].replace(/^\s+/, '');
+            }
+            el.textContent = lines.join('\n');
+        });
+    }
+
+    const totalSlides = slidesData.length;
+    const STORAGE_KEY = 'cssPresentationSlideIndex';
+    let currentIndex = 0;
+
+    const slideInput = document.getElementById('slideInput');
+    const totalSlidesSpan = document.getElementById('totalSlidesSpan');
+
+    function saveSlideIndex() {
+        try {
+            localStorage.setItem(STORAGE_KEY, String(currentIndex));
+        } catch (e) { }
+    }
+
+    function updateSlide() {
+        slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
+        slideInput.value = currentIndex + 1;
+        saveSlideIndex();
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlide();
+        }
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    window.addEventListener('keydown', (e) => {
+        if (document.activeElement === slideInput) return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function goToSlide(n) {
+        n = parseInt(n, 10);
+        if (isNaN(n)) {
+            slideInput.value = currentIndex + 1;
+            return;
+        }
+        n = Math.min(Math.max(n, 1), totalSlides);
+        currentIndex = n - 1;
+        updateSlide();
+    }
+
+    slideInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            goToSlide(slideInput.value);
+            slideInput.blur();
+        } else if (e.key === 'Escape') {
+            slideInput.value = currentIndex + 1;
+            slideInput.blur();
+        }
+    });
+
+    slideInput.addEventListener('blur', () => {
+        goToSlide(slideInput.value);
+    });
+
+    slideInput.addEventListener('focus', () => {
+        slideInput.select();
+    });
+
+    function showAnswerWithPassword(answerElementId) {
+        const password = prompt("Введите пароль для просмотра ответа:");
+        if (password === "123") {
+            const answerDiv = document.getElementById(answerElementId);
+            if (answerDiv) {
+                answerDiv.classList.add("visible");
+                const btn = document.querySelector(`.unlock-btn[data-answer-id="${answerElementId}"]`);
+                if (btn) {
+                    btn.textContent = "✓ Ответ открыт";
+                    btn.disabled = true;
+                    btn.style.opacity = "0.6";
+                    btn.style.cursor = "default";
+                }
+            }
+        } else {
+            alert("Неверный пароль! Ответ не показан.");
+        }
+    }
+
+    const globalUnlockBtn = document.getElementById('globalUnlockBtn');
+    globalUnlockBtn.addEventListener('click', () => {
+        const password = prompt("Введите мастер-пароль для показа ВСЕХ ответов:");
+        if (password === "123") {
+            const allAnswerDivs = document.querySelectorAll('.answer-content');
+            let openedCount = 0;
+            allAnswerDivs.forEach(div => {
+                if (!div.classList.contains('visible')) {
+                    div.classList.add('visible');
+                    openedCount++;
+                }
+            });
+            const allBtns = document.querySelectorAll('.unlock-btn');
+            allBtns.forEach(btn => {
+                btn.textContent = "✓ Ответ открыт";
+                btn.disabled = true;
+                btn.style.opacity = "0.6";
+                btn.style.cursor = "default";
+            });
+            alert(`Открыто ${openedCount} ответов!`);
+        } else {
+            alert("Неверный пароль! Ответы не показаны.");
+        }
+    });
+
+    renderSlides();
+    normalizeCodeBlocks(slidesContainer);
+
+    totalSlidesSpan.textContent = totalSlides;
+
+    let savedIndex = NaN;
+    try {
+        savedIndex = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+    } catch (e) { }
+
+    if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < totalSlides) {
+        currentIndex = savedIndex;
+    }
+
+    updateSlide();
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('unlock-btn')) {
+            const answerId = e.target.getAttribute('data-answer-id');
+            if (answerId) {
+                const answerDiv = document.getElementById(answerId);
+                if (answerDiv && answerDiv.classList.contains('visible')) {
+                    alert("Ответ уже открыт!");
+                    return;
+                }
+                showAnswerWithPassword(answerId);
+            }
+        }
+    });
+</script>
+</body>
+</html>
